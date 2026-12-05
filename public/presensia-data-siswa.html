@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presensia - Data Siswa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script>tailwind.config = { theme: { extend: { colors: { brand: '#2563eb', navy: '#1e293b', page: '#f6f9fc', line: '#dce5f1', muted: '#64748b' } } } }</script>
+    <style>
+        body {
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f6f9fc
+        }
+
+        .sidebar {
+            width: 232px
+        }
+
+        .topbar {
+            height: 80px
+        }
+
+        .main-wrap {
+            margin-left: 232px;
+            padding-top: 80px
+        }
+
+        .mobile-brandbar {
+            height: 96px;
+            padding-top: 22px
+        }
+
+        .content {
+            max-width: 1500px
+        }
+
+        .mobile-menu {
+            display: none
+        }
+
+        @media(max-width:767px) {
+            .sidebar {
+                display: none
+            }
+
+            .main-wrap {
+                margin: 0;
+                padding-top: 158px
+            }
+
+            .desktop-breadcrumb {
+                display: none
+            }
+
+            .mobile-brandbar {
+                display: flex
+            }
+
+            .content {
+                padding: 20px
+            }
+
+            .desktop-table {
+                display: none
+            }
+
+            .mobile-cards {
+                display: block
+            }
+
+            .desktop-actions {
+                display: none
+            }
+
+            .mobile-actions {
+                display: grid
+            }
+
+            .info-panels {
+                grid-template-columns: 1fr
+            }
+
+            .mobile-menu {
+                display: flex
+            }
+        }
+
+        @media(min-width:768px) {
+            .mobile-brandbar {
+                display: none
+            }
+
+            .mobile-cards {
+                display: none
+            }
+
+            .mobile-actions {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar fixed inset-y-0 left-0 z-40 bg-navy text-white px-[18px] py-6 hidden md:block">
+        <div class="flex items-center gap-3 px-1 mb-7">
+            <div class="h-9 w-9 rounded-xl bg-blue-600 flex items-center justify-center text-lg"><i
+                    class="bi bi-journal-check"></i></div><span class="text-[24px] font-bold">Presensia</span>
+        </div>
+        <div class="border border-slate-600/50 rounded-xl p-3 mb-5">
+            <p class="font-semibold text-sm">SD Tangk il 02</p>
+            <p class="text-xs text-slate-400 mt-1">Tahun ajaran 2026/2027</p>
+        </div>
+        <div class="text-[10px] tracking-wide text-slate-400 mb-2">RUANG KERJA</div>
+        <nav class="space-y-1"><a href="presensia-dashboard.html"
+                class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400"><i
+                    class="bi bi-grid text-lg"></i>Beranda</a><a href="presensia-presensi-siswa.html"
+                class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400"><i
+                    class="bi bi-clipboard-check text-lg"></i>Presensi Siswa</a><a href="#"
+                class="flex items-center gap-3 px-3 py-3 rounded-lg bg-blue-600 text-white"><i
+                    class="bi bi-people text-lg"></i>Data Siswa</a><a
+                class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400"><i
+                    class="bi bi-chat-square-text text-lg"></i>Pemberitahuan Orang Tua</a><a
+                class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400"><i
+                    class="bi bi-file-earmark-text text-lg"></i>Surat Izin</a><a
+                class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400"><i
+                    class="bi bi-graph-up text-lg"></i>Laporan Absensi</a><a
+                class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400"><i
+                    class="bi bi-question-circle text-lg"></i>Pusat bantuan</a></nav>
+        <div class="border-t border-slate-600/50 mt-5 pt-4 text-xs text-slate-400 leading-5">Presensi Lebih Mudah,
+            Informasi Lebih Cepat.<div class="mt-4 text-[10px]">Presensia © 2026 • Data contoh</div>
+        </div>
+    </aside>
+    <header
+        class="topbar fixed top-0 right-0 left-0 md:left-[232px] z-50 bg-white border-b border-line flex items-center justify-between px-5 md:px-8">
+        <div class="desktop-breadcrumb text-xs text-slate-500 flex items-center gap-3"><span>Ruang guru</span><i
+                class="bi bi-chevron-right"></i><span class="font-semibold text-slate-900">Data Siswa</span></div>
+        <div class="mobile-brandbar w-full items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="h-8 w-8 rounded-lg bg-blue-600 text-white flex items-center justify-center"><i
+                        class="bi bi-journal-check"></i></div><span
+                    class="font-bold text-xl text-slate-900">Presensia</span>
+            </div>
+            <div class="flex gap-3 items-center text-slate-500 text-xl"><i class="bi bi-bell"></i><button
+                    id="mobileMenuBtn"><i class="bi bi-list text-2xl"></i></button></div>
+        </div>
+        <div class="hidden md:flex items-center gap-5"><span
+                class="bg-blue-50 text-blue-600 text-xs rounded-lg px-3 py-1.5"><i class="bi bi-dot"></i>Semester
+                ganjil</span><i class="bi bi-bell text-slate-500 text-xl"></i>
+            <div class="flex items-center gap-2 border-l pl-4">
+                <div class="w-9 h-9 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-xs">RN
+                </div>
+                <div>
+                    <div class="text-sm font-medium">Rina Nurhayati</div>
+                    <div class="text-xs text-slate-500">Wali kelas 2</div>
+                </div><i class="bi bi-chevron-down text-slate-500"></i>
+            </div>
+        </div>
+    </header>
+    <div id="mobileMenu" class="hidden fixed top-[80px] left-0 right-0 z-50 bg-white shadow-lg p-3 md:hidden"><a
+            class="block py-2 text-slate-700" href="presensia-dashboard.html">Beranda</a><a
+            class="block py-2 text-slate-700" href="presensia-presensi-siswa.html">Presensi Siswa</a><a
+            class="block py-2 text-blue-600 font-semibold" href="#">Data Siswa</a><a
+            class="block py-2 text-slate-700">Pemberitahuan Orang Tua</a><a class="block py-2 text-slate-700">Surat
+            Izin</a><a class="block py-2 text-slate-700">Laporan Absensi</a></div>
+    <main class="main-wrap min-h-screen">
+        <div class="content mx-auto p-5 md:p-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-slate-900">Data Siswa</h1>
+                    <p class="text-slate-500 text-sm mt-2">Kelola identitas siswa, kelas, dan kontak orang tua dalam
+                        satu tempat.</p>
+                </div>
+                <div class="desktop-actions flex gap-3"><button
+                        class="border border-line rounded-lg bg-white px-4 py-3 text-sm font-semibold text-slate-700"><i
+                            class="bi bi-upload mr-2"></i>Impor data</button><button
+                        class="bg-blue-600 text-white rounded-lg px-4 py-3 text-sm font-semibold"><i
+                            class="bi bi-plus-lg mr-2"></i>Tambah siswa</button></div>
+            </div>
+            <div class="mobile-actions grid grid-cols-1 gap-3 mt-5">
+                <button class="bg-blue-600 text-white rounded-lg py-3 font-semibold text-sm"><i
+                        class="bi bi-plus-lg mr-2"></i>Tambah siswa</button>
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="bg-white border border-line rounded-lg py-3 font-semibold text-sm">Impor
+                        data</button>
+                    <button class="bg-white border border-line rounded-lg py-3 font-semibold text-sm">Ekspor</button>
+                </div>
+            </div>
+            <section class="bg-white border border-line rounded-xl p-4 md:p-6 mt-5 md:mt-6">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg font-medium text-slate-800">Daftar siswa</h2>
+                        <p class="text-xs text-slate-500 mt-2">Wali kelas: Rina Nurhayati • Tahun ajaran 2026/2027</p>
+                    </div><span class="self-start bg-green-50 text-green-700 text-xs px-3 py-2 rounded-lg">● 32 siswa
+                        aktif</span>
+                </div>
+                <div class="grid md:grid-cols-[1fr_170px_auto] gap-4 mt-6 items-end"><label
+                        class="text-xs text-slate-600 md:col-span-1">Cari siswa<input id="search"
+                            placeholder="Cari nama atau NIS siswa..."
+                            class="block mt-2 w-full border border-line rounded-lg p-3 text-sm outline-none focus:ring-2 focus:ring-blue-100"></label><label
+                        class="text-xs text-slate-600">Status siswa<select id="filterStatus"
+                            class="block mt-2 w-full border border-line rounded-lg p-3 text-sm bg-white">
+                            <option value="Aktif">Aktif</option>
+                            <option value="Semua">Semua status</option>
+                            <option value="Nonaktif">Nonaktif</option>
+                        </select></label><button
+                        class="hidden md:block border border-line rounded-lg px-4 py-3 text-sm font-semibold text-slate-700"><i
+                            class="bi bi-download mr-2"></i>Ekspor</button></div>
+                <div class="desktop-table overflow-x-auto mt-5">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="bg-slate-50 text-xs text-slate-500">
+                                <th class="text-left px-4 py-3">Nama siswa</th>
+                                <th class="text-left px-4 py-3">NIS</th>
+                                <th class="text-left px-4 py-3">Kelas</th>
+                                <th class="text-left px-4 py-3">Orang tua / wali</th>
+                                <th class="text-left px-4 py-3">Nomor WhatsApp</th>
+                                <th class="text-left px-4 py-3">Status</th>
+                                <th class="px-4 py-3">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableData"></tbody>
+                    </table>
+                    <div class="flex justify-between items-center text-xs text-slate-500 border-t mt-3 pt-4">
+                        <span>Menampilkan 1–3 dari 32 data</span>
+                        <div class="flex gap-2"><button>‹</button><button
+                                class="bg-blue-50 text-blue-600 rounded px-3 py-2">1</button><button>2</button><span>…</span><button>4</button><button>›</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="mobile-cards space-y-4 mt-5" id="mobileCards"></div>
+                <div class="text-xs text-slate-500 mt-4 md:hidden">Menampilkan 1–3 dari 32 data</div>
+                <div
+                    class="md:hidden flex justify-center gap-3 bg-white border border-line rounded-xl py-4 mt-5 text-sm font-semibold text-slate-600">
+                    <button>‹</button><button
+                        class="text-blue-600">1</button><button>2</button><span>…</span><button>4</button><button>›</button>
+                </div>
+            </section>
+            <div class="bg-emerald-50 text-emerald-700 rounded-lg p-3 mt-5 text-xs">
+                <i class="bi bi-shield-check mr-2"></i>
+                Kontak orang tua digunakan untuk pemberitahuan kehadiran.
+                Pastikan nomor WhatsApp selalu diperbarui.
+            </div>
+            <div class="info-panels grid md:grid-cols-2 gap-5 mt-6">
+                <section class="bg-white border border-line rounded-xl p-5">
+                    <div class="flex justify-between">
+                        <h3 class="text-lg text-slate-800">Kelas 2</h3><i
+                            class="bi bi-building text-slate-500 text-xl"></i>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">32 siswa aktif</p>
+                    <div class="flex justify-between text-xs mt-5"><span class="text-slate-500">Wali kelas</span><b
+                            class="text-slate-800">Rina Nurhayati</b></div>
+                </section>
+                <section class="bg-white border border-line rounded-xl p-5">
+                    <div class="flex justify-between">
+                        <h3 class="text-lg text-slate-800">Data yang rapi, komunikasi lebih lancar</h3><i
+                            class="bi bi-lock text-slate-500 text-xl"></i>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">Identitas dan kontak hanya dapat diubah oleh pengguna
+                        berwenang.</p>
+                    <p class="text-xs text-slate-500 mt-5">Terakhir diperbarui oleh Admin Sekolah • 22 Oktober 2026,
+                        14.30</p>
+                </section>
+            </div>
+            <footer class="text-xs text-slate-500 mt-6 mb-10">SD Tangk il 02 • Seluruh nama dan kontak adalah data
+                contoh.
+            </footer>
+        </div>
+    </main>
+    <script>
+        const data = [
+            { name: 'Farah Azzahra', gender: 'Perempuan', nis: '240806', class: 'VIII A', guardian: 'Siti Aminah', role: 'Orang tua', phone: '0812-0000-0106', status: 'Aktif' },
+            { name: 'Galih Nugraha', gender: 'Laki-laki', nis: '240807', class: 'VIII A', guardian: 'Rudi Nugraha', role: 'Orang tua', phone: '0812-0000-0107', status: 'Aktif' },
+            { name: 'Hana Safitri', gender: 'Perempuan', nis: '240808', class: 'VIII A', guardian: 'Nurhayati', role: 'Orang tua', phone: '0812-0000-0108', status: 'Aktif' }
+        ];
+        function initials(n) {
+            return n.split(' ').map(w => w[0]).join('').slice(0, 2)
+        }
+        function render() {
+            let q = document.getElementById('search').value.toLowerCase(), st = document.getElementById('filterStatus').value; let arr = data.filter(x => (x.name + x.nis + x.phone + x.guardian).toLowerCase().includes(q) && (st === 'Semua' || x.status === st));
+            document.getElementById('tableData').innerHTML = arr.map(x => `<tr class="border-b border-line"><td class="px-4 py-4"><div class="flex gap-3 items-center"><div class="w-8 h-8 bg-blue-50 rounded-full text-blue-600 text-xs flex items-center justify-center">${initials(x.name)}</div><div>${x.name}<div class="text-xs text-slate-500 mt-1">${x.gender}</div></div></div></td><td class="px-4 py-4 text-slate-500">${x.nis}</td><td class="px-4 py-4">${x.class}</td><td class="px-4 py-4">${x.guardian}<div class="text-xs text-slate-500 mt-1">${x.role}</div></td><td class="px-4 py-4"><i class="bi bi-telephone mr-1 text-slate-500"></i>${x.phone}</td><td class="px-4 py-4"><span class="bg-green-50 text-green-700 px-2 py-1 rounded-md text-xs">● ${x.status}</span></td><td class="px-4 py-4 text-center text-slate-500"><i class="bi bi-pencil-square"></i>　<i class="bi bi-three-dots"></i></td></tr>`).join(''); document.getElementById('mobileCards').innerHTML = arr.map(x => `<article class="border border-line rounded-xl p-4"><div class="flex justify-between items-start"><h3 class="font-semibold text-slate-800">${x.name}</h3><span class="text-xs text-green-700 font-semibold">${x.status}</span></div><p class="text-xs text-slate-500 mt-3">${x.gender}　•　NIS ${x.nis}　•　${x.class}</p><p class="text-xs text-slate-500 mt-5">Orang tua / wali</p><p class="text-sm text-slate-800 mt-2">${x.guardian} · ${x.role}</p><p class="text-blue-600 text-sm mt-3">${x.phone}</p><button class="w-full border border-line rounded-lg py-3 mt-4 text-sm font-semibold text-slate-700">Edit data siswa</button></article>`).join('')
+        } document.getElementById('search').addEventListener('input', render); document.getElementById('filterStatus').addEventListener('change', render); document.getElementById('mobileMenuBtn').onclick = () => document.getElementById('mobileMenu').classList.toggle('hidden'); render();</script>
+</body>
+
+</html>
