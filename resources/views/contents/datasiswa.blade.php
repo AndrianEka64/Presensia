@@ -7,19 +7,14 @@
         <p class="text-slate-500 text-sm mt-2">Kelola identitas siswa, kelas, dan kontak orang tua dalam
             satu tempat.</p>
     </div>
-    <div class="desktop-actions flex gap-3"><button
-            class="card mobile-stat rounded-lg bg-white px-4 py-3 text-sm font-semibold text-slate-700"><i
-                class="bi bi-upload mr-2"></i>Impor data</button><button
-            class="bg-blue-600 text-white rounded-lg px-4 py-3 text-sm font-semibold"><i
-                class="bi bi-plus-lg mr-2"></i>Tambah siswa</button></div>
-</div>
-<div class="mobile-actions grid grid-cols-1 gap-3 mt-5">
-    <button class="bg-blue-600 text-white rounded-lg py-3 font-semibold text-sm"><i
-            class="bi bi-plus-lg mr-2"></i>Tambah siswa</button>
-    <div class="grid grid-cols-2 gap-3">
-        <button class="bg-white card mobile-stat rounded-lg py-3 font-semibold text-sm">Impor
-            data</button>
-        <button class="bg-white card mobile-stat rounded-lg py-3 font-semibold text-sm">Ekspor</button>
+    <div class="desktop-actions grid md:grid-cols-2 gap-3">
+        <button class="rounded-lg bg-white px-4 py-3 text-sm font-semibold text-slate-700">
+            <i class="bi bi-upload mr-2"></i>Impor data
+        </button>
+
+        <button class="bg-blue-600 text-white rounded-lg px-4 py-3 text-sm font-semibold">
+            <i class="bi bi-plus-lg mr-2"></i>Tambah siswa
+        </button>
     </div>
 </div>
 <section class="bg-white card mobile-stat rounded-xl p-4 md:p-6 mt-5 md:mt-6">
